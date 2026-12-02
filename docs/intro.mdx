@@ -1,0 +1,45 @@
+---
+slug: /
+title: Interactive Linux Quickstart
+---
+
+import { KilnRunButton, KilnSandbox } from "kilnvm-react";
+
+Run real Linux CLI examples directly inside Docusaurus Markdown and MDX pages using [`docusaurus-plugin-kilnvm`](https://www.npmjs.com/package/docusaurus-plugin-kilnvm) and [`kilnvm-react`](https://www.npmjs.com/package/kilnvm-react).
+
+## Try Commands in One Click
+
+<div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px" }}>
+  <KilnRunButton
+    command={"duckdb -c \"SELECT * FROM 'sales.parquet' LIMIT 5;\""}
+    target="docs-quickstart"
+  >
+    Query Parquet
+  </KilnRunButton>
+  <KilnRunButton
+    command="duckdb --version && jq --version"
+    target="docs-quickstart"
+  >
+    Check CLI Versions
+  </KilnRunButton>
+</div>
+
+<KilnSandbox
+  id="docs-quickstart"
+  project="demo"
+  theme="auto"
+  height={420}
+  cmd={"duckdb -c \"SELECT tier, COUNT(*) AS accounts FROM 'sales.parquet' GROUP BY 1;\""}
+/>
+
+## Plain HTML Attribute Mount
+
+Because `docusaurus-plugin-kilnvm` injects the KilnVM runtime script sitewide, you can also drop plain HTML attributes in standard `.md` files:
+
+```html
+<div
+  data-kilnvm-project="proj_your_project_id"
+  data-kilnvm-theme="auto"
+  data-kilnvm-cmd="mycli --help"
+></div>
+```
